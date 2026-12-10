@@ -1,53 +1,31 @@
-# PQC Lab – Post‑Quantum Cryptography Migration Projects
+# PQC Lab
 
-👋 Hi, I’m **B. Vasanthanesan**, a cybersecurity professional with SOC and red team experience, now preparing for a career in **Post‑Quantum Cryptography (PQC) migration**.  
-This repository documents my learning journey, hands‑on labs, and open‑source contributions in quantum‑safe security.
+I'm B. Vasanthanesan, a cybersecurity professional with SOC and red team experience. This portfolio explores how organizations can inventory cryptography, test post-quantum key establishment, and use the results to plan a migration.
 
----
+## Run the TLS 1.3 lab
 
-## 🎯 Goals
-- Build practical skills in PQC migration (Kyber, Dilithium, SPHINCS+).
-- Create cryptographic bills of materials (CBOMs) for test environments.
-- Demonstrate hybrid TLS/IPsec setups and PKI migrations.
-- Contribute to open‑source PQC projects (e.g., liboqs).
-- Share consulting playbooks for PQC readiness assessments.
+From the repository root, on Linux with Python 3 and OpenSSL 3.5 or newer:
 
----
+```bash
+python3 pqc-testbeds/hybrid-tls.py
+```
 
-## 📜 Certifications
-- ✅ Quantum Computing & Cybersecurity for Security Professionals (Udemy, Sept 2026)  
-- 🎓 Upcoming: Post‑Quantum Foundation, PQCS Specialist
+The script compares a classical `X25519` handshake with a hybrid `X25519MLKEM768` handshake. Both runs verify the same locally generated RSA certificate, check the negotiated group, and retrieve an HTTP response. See the [method and sample output](pqc-testbeds/hybrid-tls-demo.md).
 
----
+## Project status
 
-## 📂 Repository Structure
+| Project | Status | What to review |
+| --- | --- | --- |
+| [Hybrid TLS testbed](pqc-testbeds/hybrid-tls-demo.md) | Runnable | A local comparison with checked negotiation and certificate authentication |
+| [Cryptographic inventory](cbom-inventory/cbom-notes.md) | Worked example | Inventory entries and migration actions for the TLS testbed |
+| [PQC readiness assessment](consulting-playbooks/pqc-readiness-template.md) | Template | Inventory, risk assessment, and migration planning prompts |
+| [TLS performance notes](side-channel-tests/timing-analysis.md) | Planned experiment | A method for comparing handshake latency |
+| [Standards and learning](resources/nist-pqc-links.md) | Reference | Final NIST standards and learning goals |
 
-- [cbom-inventory](./cbom-inventory) → Notes and scripts for cryptographic discovery  
-- [pqc-testbeds](./pqc-testbeds) → TLS hybrid demos, PQC‑enabled VPN, PKI migration projects  
-- [consulting-playbooks](./consulting-playbooks) → PQC readiness report templates, crypto‑agility playbook  
-- [resources](./resources) → NIST PQC standards, learning roadmap, useful links  
-- [side-channel-tests](./side-channel-tests) → Timing/power analysis notes on PQC algorithms
+## Roadmap
 
----
+1. Document a TLS migration case study that links each inventory entry to evidence, an owner, and a migration decision.
+2. Add an interoperability matrix with client and server versions, negotiated groups, and certificate types.
+3. Explore post-quantum signatures in a separate PKI lab, followed by an IPsec migration exercise.
 
-## 🚀 Current Projects
-- Hybrid TLS testbed using Kyber + RSA  
-- PQC‑enabled VPN demo with IPsec  
-- PKI migration: RSA/ECC → Kyber/Dilithium  
-
----
-
-## 📈 Next Steps
-- Complete PQCS Specialist certification  
-- Expand GitHub portfolio with PQC migration labs  
-- Present PQC strategies at ISACA Chennai meetups  
-
----
-
-## 📬 Connect
-- LinkedIn: [Your LinkedIn Profile Link]  
-- Email: [Your Email Address]  
-
----
-
-⭐ If you’re also working on PQC migration, feel free to fork this repo or collaborate!
+Completed training includes *Quantum Computing & Cybersecurity for Security Professionals* (Udemy, September 2026). Additional learning goals are listed in the [resource notes](resources/nist-pqc-links.md).
