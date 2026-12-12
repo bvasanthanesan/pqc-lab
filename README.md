@@ -1,6 +1,6 @@
 # PQC Lab
 
-I'm B. Vasanthanesan, a cybersecurity professional with SOC and red team experience. This portfolio explores how organizations can inventory cryptography, test post-quantum key establishment, and use the results to plan a migration.
+I'm B. Vasanthanesan, a cybersecurity professional with SOC and red team experience. This portfolio explores how organizations can inventory cryptography, test post-quantum key establishment, and use the results to plan a migration.**I’m interested in security engineering roles focused on PKI, TLS, and post-quantum cryptography migration.**
 
 ## Run the TLS 1.3 lab
 
